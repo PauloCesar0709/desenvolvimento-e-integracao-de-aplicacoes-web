@@ -1,0 +1,183 @@
+.pagina-votacao,
+.pagina-resultado {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3rem) 1.25rem 4rem;
+}
+
+.cabecalho {
+    background: var(--papel);
+    color: var(--tinta);
+    padding: clamp(1.3rem, 3vw, 2rem);
+    border-radius: 14px;
+    margin-bottom: 2rem;
+    box-shadow: 0 12px 28px #160b0633;
+}
+
+.grid-roca {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.4rem;
+    margin-bottom: 2rem;
+}
+
+.grid-peoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    color: var(--tinta);
+    background: var(--papel);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px #160b0633;
+}
+
+.card-roca {
+    position: relative;
+    border: 4px solid var(--celeiro);
+}
+
+.selo-roca {
+    position: absolute;
+    top: 0.40rem;
+    left: 0.55rem;
+    background: var(--celeiro);
+    color: white;
+    border-radius: 5px;
+    padding: 0.35rem 0.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+.participante-info {
+    padding: 1rem;
+}
+
+.participante-info h2 {
+    font-size: 1.25rem;
+    margin-bottom: .9rem;
+}
+
+.participante-info .botao {
+    width: 100%;
+    text-align: center;
+}
+
+.botao-votar{
+    background-color: var(--celeiro);
+}
+
+.mensagem-voto-realizado {
+    color: var(--tinta);
+    background: var(--papel);
+    border-left: 6px solid var(--pasto);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.mensagem-voto-realizado button {
+    background-color: var(--celeiro);
+}
+
+.mensagem-voto-realizado a {
+    text-decoration: none;
+}
+
+.sem-resultado {
+    text-align: center;
+    color: var(--tinta);
+    background: var(--papel);
+    padding: 2.5rem 1.5rem;
+    border-radius: 14px;
+}
+
+.sem-resultado h2 {
+    font-size: 1.5rem;
+    margin-bottom: .8rem;
+}
+
+.sem-resultado p {
+    margin-bottom: 1.5rem;
+}
+
+.botao-sem-resultado {
+    background-color: var(--celeiro);
+}
+
+.botao-sem-resultado a {
+    text-decoration: none;
+}
+
+.resultado {
+    display: grid;
+    gap: 1rem;
+}
+
+.item-resultado {
+    color: var(--tinta);
+    background: var(--papel);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    display: flex;
+    max-height: 30vh;
+    overflow: hidden;
+}
+
+.item-resultado img {
+    width: 40%;
+    height: 100%;
+}
+
+.resultado-info {
+    margin-left: 3rem;
+    padding-top: 2rem;
+    width: 100%;
+}
+
+.placar-lider {
+    border-color: var(--celeiro);
+}
+
+.selo-lider {
+    color: #fff;
+    background: var(--celeiro);
+    padding: .3rem .55rem;
+    border-radius: 4px;
+    font-size: .72rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.barra {
+    height: 15px;
+    overflow: hidden;
+    border-radius: 10rem;
+    width: 90%;
+    background: #d6c49c;
+}
+
+.barra-preenchida {
+    height: 100%;
+    background: var(--celeiro);
+    border-radius: 999px;
+    transition: width .4s ease;
+}
+
+.botao-zerar {
+    margin: 0 auto;
+    margin-top: 1.5rem;
+    background-color: var(--celeiro);
+    max-width: 80%;
+}
+
+@media (max-width: 600px) {
+    .resultado-info {
+        margin-left: 0.7rem;
+    }
+}
