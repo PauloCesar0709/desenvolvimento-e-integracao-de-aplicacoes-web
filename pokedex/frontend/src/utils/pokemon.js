@@ -1,8 +1,3 @@
-import data from '../data/pokedex-data.json'
-
-export const pokemons = data.pokemon
-export const trainers = data.trainers
-
 export const STAT_LABELS = [
   { key: 'hp', label: 'HP', short: 'HP' },
   { key: 'attack', label: 'Ataque', short: 'ATK' },
@@ -39,10 +34,11 @@ export const TYPE_COLORS = {
   Typeless: '#9CA3AF',
 }
 
-// Tipos que realmente aparecem nos Pokémon do arquivo de dados
-export const availableTypes = data.types
-  .filter((t) => pokemons.some((p) => p.types.some((pt) => pt.id === t.id)))
-  .map((t) => t.name)
+// Tipos que realmente aparecem nos Pokémon retornados pela API
+export const availableTypesFrom = (types, pokemons) =>
+  types
+    .filter((t) => pokemons.some((p) => p.types.some((pt) => pt.id === t.id)))
+    .map((t) => t.name)
 
 export const pad = (id) => String(id).padStart(3, '0')
 

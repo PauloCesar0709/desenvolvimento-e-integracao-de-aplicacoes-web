@@ -1,7 +1,7 @@
 import PokemonImage from './PokemonImage'
-import { pad, pokemons } from '../utils/pokemon'
+import { pad } from '../utils/pokemon'
 
-export default function TrainerList({ trainers, onSelectPokemon }) {
+export default function TrainerList({ trainers, pokemons, onSelectPokemon }) {
   return (
     <ul className="grid gap-4 md:grid-cols-2">
       {trainers.map((trainer) => {

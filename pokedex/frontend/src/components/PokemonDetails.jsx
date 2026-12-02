@@ -33,8 +33,11 @@ function usePokeApiInfo(id) {
   return state
 }
 
-export default function PokemonDetails({ pokemon, isFavorite, onClose, onToggleFavorite }) {
+export default function PokemonDetails({ pokemon, isFavorite, onClose, onToggleFavorite, onEdit, onDelete }) {
   const closeRef = useRef(null)
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
   const { status, info } = usePokeApiInfo(pokemon.id)
   const color = TYPE_COLORS[pokemon.types[0]?.name] ?? TYPE_COLORS.Typeless
   const total = STAT_LABELS.reduce((sum, s) => sum + pokemon.stats[s.key], 0)
@@ -50,6 +53,17 @@ export default function PokemonDetails({ pokemon, isFavorite, onClose, onToggleF
       document.body.style.overflow = previousOverflow
     }
   }, [onClose])
+
+  const handleDelete = async () => {
+    setDeleting(true)
+    setDeleteError('')
+    try {
+      await onDelete(pokemon.id)
+    } catch (err) {
+      setDeleteError(err.message)
+      setDeleting(false)
+    }
+  }
 
   return (
     <div
@@ -110,6 +124,48 @@ export default function PokemonDetails({ pokemon, isFavorite, onClose, onToggleF
                 <div><dt className="text-slate-500">Peso</dt><dd className="font-bold">{info.weight} kg</dd></div>
                 <div><dt className="text-slate-500">Habilidades</dt><dd className="font-bold capitalize">{info.abilities.join(', ')}</dd></div>
               </dl>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-3">
+            {deleteError && <p className="mr-auto text-sm font-medium text-dex-red" role="alert">{deleteError}</p>}
+            {confirmDelete ? (
+              <>
+                <p className="mr-auto text-sm font-medium text-slate-700">Excluir {pokemon.name} da Pokédex?</p>
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(false)}
+                  disabled={deleting}
+                  className="rounded-lg bg-slate-900/10 px-4 py-2 font-display text-sm font-semibold text-slate-800 hover:bg-slate-900/20"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDelete}
+                  disabled={deleting}
+                  className="rounded-lg bg-dex-red px-4 py-2 font-display text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60"
+                >
+                  {deleting ? 'Excluindo...' : 'Confirmar exclusão'}
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => onEdit(pokemon)}
+                  className="rounded-lg bg-dex-shell px-4 py-2 font-display text-sm font-semibold text-white hover:bg-dex-panel"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(true)}
+                  className="rounded-lg bg-dex-red px-4 py-2 font-display text-sm font-semibold text-white hover:brightness-110"
+                >
+                  Excluir
+                </button>
+              </>
             )}
           </div>
         </div>
